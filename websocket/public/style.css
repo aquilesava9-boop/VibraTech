@@ -1,0 +1,139 @@
+/* ======== CONFIGURAÇÕES GERAIS ======== */
+* {
+    margin: 0; /* Remove margens padrão */
+    padding: 0; /* Remove padding padrão */
+    box-sizing: border-box; /* Evita que padding aumente o tamanho dos elementos */
+}
+
+body {
+    font-family: Arial, sans-serif; /* Fonte padrão */
+    background: #010a24; /* Fundo neutro */
+    padding: 20px; /* Margem geral */
+}
+
+/* ======== TOPO (HEADER) ======== */
+.topbar {
+    width: 100%; /* Ocupa toda a largura */
+    background: #000f96; /* Azul escuro Beltech */
+    color: white; /* Texto branco */
+    padding: 15px 20px; /* Espaçamento interno */
+    display: flex; /* Elementos lado a lado */
+    justify-content: space-between; /* Um à esquerda e outro à direita */
+    align-items: center; /* Centraliza verticalmente */
+    border-radius: 10px; /* Arredondamento */
+    margin-bottom: 20px; /* Espaço abaixo do header */
+}
+
+/* Espaço reservado para sua futura logo */
+.logo-placeholder {
+    width: 80px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Status conectado/desconectado */
+#ws-status.connected {
+    color: #00ff99;;
+}
+
+#ws-status.disconnected {
+    color: #00ff99;
+}
+
+/* ======== LAYOUT PRINCIPAL ======== */
+.content {
+    display: grid; /* Layout em colunas */
+    grid-template-columns: 1.5fr 1.2fr; /* Card principal maior / coluna direita menor */
+    gap: 20px; /* Espaço entre as colunas */
+}
+
+/* ======== CARD PRINCIPAL ======== */
+.main-card {
+    background: #000f96; /* Fundo branco */
+    padding: 20px; /* Margem interna */
+    border-radius: 12px; /* Bordas arredondadas */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra leve */
+    display: flex; /* Organiza alerta + gráfico */
+    flex-direction: column;
+    gap: 20px; /* Espaço entre alerta e gráfico */
+}
+
+/* ======== CARD DE ALERTA ======== */
+.alert-card {
+    background: #dddddd; /* amarelo padrão */
+    color: rgb(1, 27, 51); /* Texto branco */
+    padding: 7px 15px;
+    border-radius: 10px;
+    width: fit-content; /* Fica do tamanho do conteúdo */
+    min-width: 90px; /* Tamanho mínimo para não deformar */
+    text-align: center; /* Centraliza o texto */
+}
+
+/* Quando o alerta for positivo */
+.alert-card.active {
+    background: #ff4141; /* Vermelho de alerta */
+}
+
+/* ======== ÁREA DO GRÁFICO ======== */
+.chart-area {
+    background: #ffe600; /* Fundo claro */
+    padding: 20px;
+    border-radius: 10px;
+    height: 390px; /* Altura fixa */
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-area canvas {
+    flex-grow: 1; /* O gráfico cresce até o final */
+}
+
+/* ======== COLUNA DIREITA ======== */
+.side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espaço entre os dois cards */
+}
+
+/* ======== HISTÓRICO ======== */
+.history-card {
+    background: #ffe600;
+    padding: 15px;
+    border-radius: 12px;
+    height: 200px; /* Limite do card */
+    overflow-y: auto; /* Habilita scroll */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ======== MAPA ======== */
+.map-card {
+    background: #ffe600;
+    padding: 15px;
+    border-radius: 12px;
+    height: 290px; /* Altura fixa para o mapa */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.map-container {
+    width: 100%;
+    height: 90%;
+    border-radius: 10px;
+}
+
+/* ======== RESPONSIVIDADE ======== */
+@media (max-width: 900px) {
+    .content {
+        grid-template-columns: 1fr; /* Vira layout de uma coluna só */
+    }
+
+    .main-card {
+        order: 1;
+    }
+
+    .side-column {
+        order: 2;
+    }
+}
